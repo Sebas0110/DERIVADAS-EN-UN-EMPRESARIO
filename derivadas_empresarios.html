@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Derivadas para empresarios — Aplicaciones prácticas</title>
+  <style>
+    :root{--bg:#f7fafc;--card:#ffffff;--accent:#0f62fe;--muted:#586069}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:var(--bg);margin:0;color:#111}
+    .wrap{max-width:980px;margin:36px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    h1{margin:0;font-size:1.6rem}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(20,20,50,.06);margin-top:18px}
+    .muted{color:var(--muted)}
+    pre{background:#0b1220;color:#dff6ff;padding:12px;border-radius:8px;overflow:auto}
+    label{display:block;margin-top:12px;font-weight:600}
+    input,select,textarea{width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #e6e9ef}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .full{grid-column:1/-1}
+    button{background:var(--accent);color:white;padding:10px 14px;border:0;border-radius:8px;cursor:pointer}
+    .result{background:#0f1724;color:#e6f6ff;padding:12px;border-radius:8px;margin-top:12px}
+    footer{margin-top:18px;color:var(--muted);font-size:.88rem}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#0f62fe"/><path d="M7 13c1.5-2 3-4 5-4s3.5 2 5 4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h1>Derivadas para empresarios — Aplicaciones prácticas</h1>
+        <div class="muted">Cómo interpretar y usar derivadas en decisiones empresariales (marginales, optimización, elasticidad).</div>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>¿Qué es una derivada, en una frase?</h2>
+      <p>La derivada de una función en un punto mide la tasa de cambio instantánea: cuánto cambia una magnitud (por ejemplo, costo, ingreso, demanda) cuando cambia una unidad pequeña de otra (por ejemplo, producción, precio).</p>
+    </section>
+
+    <section class="card">
+      <h2>Conceptos clave para empresarios</h2>
+      <ul>
+        <li><strong>Marginal:</strong> la derivada de costo respecto a unidades producidas → <em>costo marginal</em> (CM = C'(x)).</li>
+        <li><strong>Ingreso marginal:</strong> cuánto cambia el ingreso al vender una unidad adicional → R'(x).</li>
+        <li><strong>Beneficio marginal:</strong> P'(x)=R'(x)-C'(x). Si es positivo, producir una unidad más aumenta el beneficio.</li>
+        <li><strong>Elasticidad:</strong> mide % de cambio relativo (p.ej. elasticidad precio de la demanda).</li>
+        <li><strong>Optimización:</strong> puntos críticos donde la derivada es 0 pueden ser máximos o mínimos (p.ej. máximo beneficio).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Fórmulas esenciales</h2>
+      <pre>
+C(x) = costo total (como función de cantidad x)
+C'(x) = costo marginal ≈ dC/dx
+R(x) = ingreso total = p(x)·x
+R'(x) = ingreso marginal
+π(x) = beneficio = R(x) - C(x)
+π'(x) = beneficio marginal = R'(x) - C'(x)
+Elasticidad precio demanda: E_p = (dQ/dP) · (P/Q)
+      </pre>
+    </section>
+
+    <section class="card">
+      <h2>Ejemplos rápidos (interpretación)</h2>
+      <ol>
+        <li>Si C'(100)=8 (moneda/unidad), producir la unidad número 101 cuesta ~8 adicionales.</li>
+        <li>Si R'(50)=12 y C'(50)=10 → π'(50)=2: conviene aumentar producción si hay demanda.</li>
+        <li>Si E_p = -2 → una subida del 1% en precio reduce cantidad demandada ~2% (inelástica si |E_p| &lt; 1, elástica si &gt;1).</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Calculadora interactiva (derivada numérica)</h2>
+      <div class="grid">
+        <div>
+          <label>Función f(x) — escribe en JavaScript usando x (ej. 50*x - 0.2*x*x)</label>
+          <input id="func" value="50*x - 0.2*x*x" />
+        </div>
+        <div>
+          <label>Punto x</label>
+          <input id="xval" value="50" />
+        </div>
+        <div>
+          <label>h para diferencia central (precisión)</label>
+          <input id="hval" value="0.0001" />
+        </div>
+        <div>
+          <label>Selecciona cálculo</label>
+          <select id="mode">
+            <option value="numeric">Derivada numérica (f'(x))</option>
+            <option value="marginal_profit">Beneficio marginal (R'(x)-C'(x))</option>
+          </select>
+        </div>
+        <div class="full">
+          <label>Si eliges beneficio marginal, indica R(x) y C(x)</label>
+          <textarea id="rc" placeholder="R(x) y C(x) separados por una línea">100*x - 0.5*x*x
+20*x + 100</textarea>
+        </div>
+
+        <div class="full">
+          <button id="calc">Calcular</button>
+          <div id="out" class="result muted">Resultado aparecerá aquí.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Consejos prácticos para decidir</h2>
+      <ul>
+        <li>Compara ingreso marginal con costo marginal: si R'(x) &gt; C'(x) producir más suele ser rentable hasta que se igualen.</li>
+        <li>Usa derivadas para precios óptimos cuando conoces la demanda p(x) o Q(p).</li>
+        <li>Para decisiones discretas (unidades enteras) el resultado de la derivada guía pero evalúa la ganancia real en enteros.</li>
+        <li>La elasticidad orienta política de precios: si demanda es inelástica, subir precio puede aumentar ingreso.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Limitaciones y advertencias</h2>
+      <p>Las derivadas suponen continuidad y cambios pequeños. En mercados con saltos, indivisibilidades o costos fijos grandes, complemente con análisis por escenarios y sensibilidad.</p>
+    </section>
+
+    <footer class="muted">¿Quieres que convierta esta página en una plantilla descargable, o que añada ejemplos con datos reales? Dime y lo ajusto.</footer>
+  </div>
+
+  <script>
+    function numericDerivative(f,x,h){
+      return (f(x+h) - f(x-h)) / (2*h);
+    }
+
+    document.getElementById('calc').addEventListener('click', ()=>{
+      const mode = document.getElementById('mode').value;
+      const x = Number(document.getElementById('xval').value);
+      const h = Number(document.getElementById('hval').value) || 1e-4;
+      const out = document.getElementById('out');
+
+      try{
+        if(mode === 'numeric'){
+          const funcText = document.getElementById('func').value;
+          const f = new Function('x', 'return ' + funcText + ';');
+          const d = numericDerivative(f,x,h);
+          out.innerHTML = `<strong>f'( ${x} ) ≈ ${d.toFixed(6)}</strong>\nInterpretación: tasa de cambio por unidad.`;
+        } else {
+          const lines = document.getElementById('rc').value.split('\n').map(s=>s.trim()).filter(Boolean);
+          if(lines.length < 2) throw new Error('Necesito R(x) y C(x) en líneas separadas.');
+          const R = new Function('x','return ' + lines[0] + ';');
+          const C = new Function('x','return ' + lines[1] + ';');
+          const Rp = numericDerivative(R,x,h);
+          const Cp = numericDerivative(C,x,h);
+          const Pp = Rp - Cp;
+          out.innerHTML = `<strong>R'( ${x} ) ≈ ${Rp.toFixed(6)}, C'( ${x} ) ≈ ${Cp.toFixed(6)}</strong><br><strong>Beneficio marginal ≈ ${Pp.toFixed(6)}</strong><br>Interpretación: si es positivo, producir una unidad más aumenta beneficio aproximado en esa cantidad.`;
+        }
+      } catch(err){
+        out.innerHTML = '<strong>Error:</strong> ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
